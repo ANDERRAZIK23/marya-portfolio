@@ -139,7 +139,6 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('.motion-toggle');
 const resetPointerEffects = new Set();
 let animationsPaused = false;
-let stageTransition = null;
 
 function motionIsReduced() {
   return animationsPaused || motionPreference.matches;
@@ -149,7 +148,6 @@ function updateMotion() {
   const reduced = motionIsReduced();
   if (reduced) {
     resetPointerEffects.forEach(reset => reset());
-    stageTransition?.cancel();
   }
   document.body.dataset.motion = reduced ? 'reduced' : 'full';
   document.documentElement.dataset.motion = document.body.dataset.motion;
@@ -167,58 +165,6 @@ motionToggle.addEventListener('click', () => {
 });
 motionPreference.addEventListener('change', updateMotion);
 updateMotion();
-
-const stageModes = {
-  reporting: {
-    domain: 'BUSINESS INTELLIGENCE',
-    title: 'Indicateurs', emphasis: 'métier',
-    nodes: [['REPORTING', 'SAP WebI'], ['VISUALISATION', 'Power BI'], ['SUIVI', 'KPI']],
-    caption: 'Concevoir des rapports et des tableaux de bord pour suivre les indicateurs métier.'
-  },
-  etl: {
-    domain: 'DATA ENGINEERING',
-    title: 'Préparer', emphasis: 'les données',
-    nodes: [['TRANSFORMATION', 'DataStage'], ['STOCKAGE', 'IBM DB2'], ['MODÉLISATION', 'Data Mart']],
-    caption: 'Extraire, transformer et charger les données qui alimentent le reporting.'
-  },
-  analyse: {
-    domain: 'DATA ANALYTICS',
-    title: 'Explorer', emphasis: 'les données',
-    nodes: [['REQUÊTES', 'SQL'], ['ANALYSE', 'Pandas'], ['CALCUL', 'NumPy']],
-    caption: 'Explorer les jeux de données et vérifier leur qualité.'
-  }
-};
-const architecture = document.querySelector('.architecture');
-const stageOptions = document.querySelectorAll('.stage-option');
-const stageNodeIds = ['one', 'two', 'three'];
-
-stageOptions.forEach(button => {
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    const mode = stageModes[button.dataset.mode];
-    architecture.dataset.mode = button.dataset.mode;
-    stageOptions.forEach(option => {
-      const active = option === button;
-      option.setAttribute('aria-pressed', String(active));
-      option.classList.toggle('is-active', active);
-    });
-    document.querySelector('#stage-domain').textContent = mode.domain;
-    document.querySelector('#stage-title').textContent = mode.title;
-    document.querySelector('#stage-emphasis').textContent = mode.emphasis;
-    document.querySelector('#stage-caption').textContent = mode.caption;
-    stageNodeIds.forEach((id, index) => {
-      document.querySelector(`#stage-node-${id}-label`).textContent = mode.nodes[index][0];
-      document.querySelector(`#stage-node-${id}`).textContent = mode.nodes[index][1];
-    });
-    stageTransition?.cancel();
-    if (!motionIsReduced()) {
-      stageTransition = architecture.querySelector('.core-name').animate(
-        [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }],
-        { duration: 300, easing: 'ease-out' }
-      );
-    }
-  });
-});
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -244,11 +190,11 @@ document.addEventListener('focusin', event => {
 });
 
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll('.project-card, [data-tilt]').forEach(element => {
+document.querySelectorAll('.project-card').forEach(element => {
   let pointerFrame = 0;
   let pointerX = 0;
   let pointerY = 0;
-  const tiltRange = element.hasAttribute('data-tilt') ? 12 : 5;
+  const tiltRange = 5;
 
   function resetPointer() {
     cancelAnimationFrame(pointerFrame);

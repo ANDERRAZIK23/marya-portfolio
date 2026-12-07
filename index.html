@@ -13,7 +13,7 @@
     <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles.css?v=dashboard">
     <script src="./app.js" defer></script>
     <title>Marya Esseqally — Data Analytics &amp; Business Intelligence</title>
   </head>
@@ -21,6 +21,7 @@
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="reading-progress" aria-hidden="true"></div>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-6h4v6h5V9"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
       <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
@@ -38,8 +39,8 @@
         <a class="brand" href="#accueil" aria-label="Marya Esseqally — Accueil"><span class="brand-mark">m<span>.</span></span><span>marya<span class="brand-surname"> esseqally</span></span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu"><span></span><span></span></button>
         <nav id="navigation" class="navigation" aria-label="Navigation principale">
-          <a class="nav-home" href="#accueil">Accueil</a><a href="#projets">Projets</a><a href="#expertise">Compétences</a><a href="#parcours">Parcours</a><a href="#certificats">Certifications</a>
-          <a class="nav-contact" href="#contact">Contact <svg class="icon"><use href="#diagonal"/></svg></a>
+          <a class="nav-home" href="#accueil"><svg class="nav-icon icon" aria-hidden="true"><use href="#home"/></svg> Accueil</a><a href="#projets"><svg class="nav-icon icon" aria-hidden="true"><use href="#layers"/></svg> Projets</a><a href="#expertise"><svg class="nav-icon icon" aria-hidden="true"><use href="#code"/></svg> Compétences</a><a href="#parcours"><svg class="nav-icon icon" aria-hidden="true"><use href="#spark"/></svg> Parcours</a><a href="#certificats"><svg class="nav-icon icon" aria-hidden="true"><use href="#layers"/></svg> Certifications</a>
+          <a class="nav-contact" href="#contact"><svg class="nav-icon icon" aria-hidden="true"><use href="#mail"/></svg> Contact <svg class="icon"><use href="#diagonal"/></svg></a>
         </nav>
       </div>
     </header>
@@ -58,24 +59,21 @@
                 <a class="button button-mint" href="#projets">Explorer mes projets <svg class="icon"><use href="#arrow"/></svg></a>
                 <a class="download-link" href="./assets/CV-Marya-Esseqally.pdf" download>Télécharger mon CV <svg class="icon"><use href="#download"/></svg></a>
               </div>
-            </div>
-            <div class="architecture" data-mode="reporting">
-              <div class="stage-heading"><span class="stage-label">DE LA SOURCE AU RAPPORT</span></div>
-              <div class="architecture-stage" data-tilt>
-                <div class="art-grid" aria-hidden="true"></div><div class="stage-glow" aria-hidden="true"></div>
-                <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-                <div class="orbital-dot" aria-hidden="true"></div>
-                <span class="art-cross cross-one" aria-hidden="true">+</span><span class="art-cross cross-two" aria-hidden="true">+</span>
-                <svg class="connections" viewBox="0 0 500 480" fill="none" aria-hidden="true"><path d="M250 235V88H365M250 235H70V340H145M250 235H430V335H340M250 235V410"/><circle cx="250" cy="235" r="7"/><circle cx="365" cy="88" r="4"/><circle cx="145" cy="340" r="4"/><circle cx="340" cy="335" r="4"/></svg>
-                <div class="architecture-core"><div class="core-top"><span class="tiny-dot"></span><span id="stage-domain">BUSINESS INTELLIGENCE</span></div><span class="core-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="core-name"><span id="stage-title">Indicateurs</span><br><strong id="stage-emphasis">métier</strong></span><span class="core-bottom">SOURCES → ETL → REPORTING</span></div>
-                <div class="art-node node-top"><span class="node-symbol"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span><div><small id="stage-node-one-label">REPORTING</small><strong id="stage-node-one">SAP WebI</strong></div></div>
-                <div class="art-node node-left"><span class="node-symbol"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><div><small id="stage-node-two-label">VISUALISATION</small><strong id="stage-node-two">Power BI</strong></div></div>
-                <div class="art-node node-right"><span class="node-symbol"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></span><div><small id="stage-node-three-label">SUIVI</small><strong id="stage-node-three">KPI</strong></div></div>
-
+              <div class="hero-social" aria-label="Liens de contact">
+                <a href="https://github.com/MaryaEsseqally" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/marya-esseqally-686690281/" aria-label="LinkedIn"><span aria-hidden="true">in</span></a>
+                <a href="mailto:maryaesseqally@gmail.com" aria-label="Envoyer un e-mail"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
               </div>
-              <div class="stage-controls" role="group" aria-label="Explorer mes domaines"><button type="button" class="stage-option is-active" data-mode="reporting" aria-pressed="true">Reporting</button><button type="button" class="stage-option" data-mode="etl" aria-pressed="false">ETL</button><button type="button" class="stage-option" data-mode="analyse" aria-pressed="false">Analyse</button></div>
-              <p class="stage-caption" id="stage-caption" role="status">Concevoir des rapports et des tableaux de bord pour suivre les indicateurs métier.</p>
             </div>
+            <figure class="dashboard-visual">
+              <img class="dashboard-art" src="./assets/dashboard-hero.webp" alt="Illustration d’un tableau de bord de Business Intelligence sur un ordinateur portable" width="1200" height="800" fetchpriority="high">
+              <ul class="dashboard-labels" role="list">
+                <li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span><strong>Business Intelligence</strong></span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span>Reporting<strong>SAP WebI</strong></span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>Visualisation<strong>Power BI</strong></span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>Suivi<strong>KPI</strong></span></li>
+              </ul>
+            </figure>
           </div>
           <div class="hero-motion"><button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-indicator" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause animations</span></button></div>
           <ul class="hero-facts" role="list">
@@ -84,7 +82,24 @@
             <li><a href="#certificats"><strong>7 certifications</strong><span>Voir les documents</span></a></li>
             <li><strong>Casablanca</strong><span>Maroc</span></li>
           </ul>
-          <div class="hero-bottom"><span class="mono">OUTILS PRINCIPAUX</span><div class="hero-tech"><span>Power BI</span><span>SAP BusinessObjects</span><span>SQL</span><span>IBM DataStage</span></div><a class="scroll-link" href="#projets" aria-label="Découvrir les projets">DÉCOUVRIR <span>↓</span></a></div>
+          <div class="hero-bottom">
+            <strong>Outils principaux</strong>
+            <div class="hero-tech"><span>Power BI</span><span>SAP BusinessObjects</span><span>SQL</span><span>IBM DataStage</span><span>ETL</span><span>Python</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-preview" aria-labelledby="preview-title">
+        <div class="container">
+          <div class="preview-heading">
+            <h2 id="preview-title">Projet à la une</h2>
+            <a href="#projets">Voir tous les projets <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="preview-links">
+            <a href="./suivi-appetence-risque.html"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><strong>Suivi de l’appétence au risque</strong></a>
+            <a href="./suivi-appetence-risque.html#reporting"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><strong>Tableaux de bord et reporting</strong></a>
+            <a href="./suivi-appetence-risque.html#preparation"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><strong>Préparation et intégration des données</strong></a>
+          </div>
         </div>
       </section>
 
