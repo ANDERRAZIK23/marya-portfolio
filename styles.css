@@ -2011,7 +2011,10 @@ body:has(.hero) {
   margin-top: 24px;
   border-color: #ffffffb8;
 }
-.education .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.education .certificate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .education .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .education .certificate-card {
   border: 2px solid #fff9ff;
   background: #fff9fc;
