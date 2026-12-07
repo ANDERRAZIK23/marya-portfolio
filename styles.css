@@ -1846,3 +1846,97 @@ body:has(.hero) {
   background: linear-gradient(#fff1fc, #edb5e5);
   color: #84216f;
 }
+
+/* Professional experience */
+.journey {
+  color: #fff6fd;
+  background:
+    radial-gradient(ellipse at 0% 5%, #a261ab, transparent 55%),
+    radial-gradient(ellipse at 94% 96%, #9b53bc, transparent 60%),
+    linear-gradient(130deg, #623277, #321449 48%, #4f2372);
+}
+.journey-layout { grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+.journey h2 {
+  font-size: clamp(2.4rem, 5.5vw, 4.7rem);
+  line-height: 1;
+}
+.journey h2 em { color: #f7c8f4; font-weight: inherit; }
+.journey h2::after {
+  content: '';
+  display: block;
+  width: 55%;
+  max-width: 220px;
+  height: 7px;
+  margin: 15px 0 0 20%;
+  border-top: 3px solid #f29cf4;
+  border-radius: 55%;
+  box-shadow: 0 -3px 12px #ed73f166;
+  rotate: -3deg;
+}
+.journey .download-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 17px;
+  margin-top: 22px;
+  border: 1px solid #f1b4f1;
+  border-radius: 999px;
+  background: #d08be138;
+  color: #fff6fd;
+}
+.journey .download-link:hover { background: #d08be160; }
+.journey .location-note { margin-top: 12px; border: 0; padding: 0; color: #f9e2fa; }
+.journey-art { display: block; width: 100%; max-width: 455px; height: auto; margin-top: 14px; }
+.journey .timeline { padding-top: 15px; border-color: #ded0f39e; }
+.journey .timeline-item {
+  margin-bottom: 32px;
+  padding: 22px 20px 20px 78px;
+  border: 1px solid #e3abe8a8;
+  border-radius: 23px;
+  background: linear-gradient(145deg, #d2a4e140, #933db531 80%);
+  box-shadow: inset 0 0 20px #df83f238, 0 7px 21px #2a0a4166;
+}
+.journey .timeline-item:last-child { margin-bottom: 0; }
+.journey .timeline-item::before {
+  background: #ffe1ff;
+  border-color: #8a41a3;
+  box-shadow: 0 0 9px #ef8bfd;
+}
+.journey .timeline-date {
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  padding: 4px 12px;
+  border-color: #ecc1f1;
+  background: #66367c;
+  color: #fff0fb;
+}
+.timeline-glyph {
+  position: absolute;
+  inset: 22px auto auto 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(#ffeaff, #e0a8ed);
+  color: #6d2086;
+}
+.journey .timeline-item h3 { margin-top: 0; }
+.journey .timeline-item > p { color: #ffedff; }
+.navigation > a[href="#parcours"][aria-current="location"] {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: linear-gradient(#a62b90, #611466);
+  color: #fff7fc;
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  .journey-layout { grid-template-columns: minmax(0, 1fr); }
+  .journey-art { max-width: 300px; }
+}
+@media (max-width: 420px) {
+  .journey .timeline-item { padding: 22px 13px 16px; }
+  .timeline-glyph { display: none; }
+}
