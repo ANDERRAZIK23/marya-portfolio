@@ -13,7 +13,7 @@
     <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=dashboard">
+    <link rel="stylesheet" href="./styles.css?v=projects">
     <script src="./app.js" defer></script>
     <title>Marya Esseqally — Data Analytics &amp; Business Intelligence</title>
   </head>
@@ -109,8 +109,8 @@
             <h2 id="projects-title">Projets réalisés <em>en stage.</em></h2>
             <div class="project-filters" role="group" aria-label="Filtrer les projets par domaine">
               <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous les projets</button>
-              <button type="button" class="filter" data-filter="data" aria-pressed="false">Data &amp; BI</button>
-              <button type="button" class="filter" data-filter="web" aria-pressed="false">Applications web</button>
+              <button type="button" class="filter" data-filter="data" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg> Data &amp; BI</button>
+              <button type="button" class="filter" data-filter="web" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Applications web</button>
             </div>
           </div>
           <p id="filter-status" class="sr-only" role="status">3 projets affichés</p>
@@ -122,8 +122,8 @@
                 <p>Un tableau de bord décisionnel pour le département Data SIG, de la préparation des données au suivi des indicateurs de risque.</p>
                 <a class="button case-button" href="./suivi-appetence-risque.html">Lire l’étude de cas <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
               </div>
-              <div class="risk-cover">
-                <p>Des données aux indicateurs</p>
+              <div class="risk-cover project-dashboard">
+                <img src="./assets/dashboard-hero.webp" width="1200" height="800" loading="lazy" alt="">
                 <ol class="risk-flow" role="list">
                   <li><strong>Préparation</strong><span>SQL · IBM DB2</span></li>
                   <li><strong>Transformation</strong><span>IBM DataStage</span></li>
@@ -169,6 +169,7 @@
                 <button type="button" class="text-link" data-project="commerce">Voir le projet <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
               </div>
             </article>
+            <div class="project-total"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><div><strong>3</strong><span>Projets réalisés</span></div></div>
           </div>
         </div>
       </section>
