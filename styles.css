@@ -1727,3 +1727,122 @@ body:has(.hero) {
   .project-featured .project-dashboard .risk-flow { gap: 6px; }
   .project-featured .project-dashboard .risk-flow li { padding: 5px 9px; }
 }
+
+/* Skills */
+.expertise {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 98% 0, #a45ac3 0, transparent 56%),
+    radial-gradient(ellipse at 12% 80%, #f5d6f7, transparent 75%),
+    linear-gradient(140deg, #fff5fa, #eecaf3);
+}
+.skills-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+  margin-bottom: 22px;
+}
+.skills-context {
+  width: fit-content;
+  padding: 7px 13px;
+  margin-bottom: 16px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: #fff6fd;
+  color: #6b1e77;
+  box-shadow: 0 4px 12px #741c8226;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+.skills-heading h2 {
+  width: fit-content;
+  color: #381148;
+  font-size: clamp(3rem, 6vw, 5.6rem);
+}
+.skills-heading h2::after {
+  content: '';
+  display: block;
+  width: 43%;
+  height: 7px;
+  margin: 8px 0 0 auto;
+  border-top: 3px solid #a634bc;
+  border-radius: 50%;
+  rotate: -3deg;
+}
+.skills-art {
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  justify-self: end;
+}
+.expertise .expertise-item {
+  padding: clamp(18px, 2.35vw, 30px);
+  border: 1px solid #fff9ff;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #fff9fce8, #f8e3f9cf);
+  box-shadow: 0 15px 28px #79368a22;
+}
+.expertise .expertise-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  background: linear-gradient(#fdf3ff, #edb5f0);
+  color: #782389;
+  box-shadow: 0 5px 10px #81249324;
+}
+.expertise .expertise-item:nth-child(2) .expertise-icon {
+  background: linear-gradient(#f5eeff, #d3b3f7);
+  color: #5c28a6;
+}
+.expertise .skill-list span {
+  padding: 6px 11px;
+  border-color: #fff9ff;
+  background: #fff9fd;
+  color: #492448;
+  box-shadow: 0 3px 7px #74287e14;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.expertise .methods {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  max-width: 1060px;
+  margin: 28px auto 0;
+  padding: 12px 20px;
+  border: 1px solid #fff9ff;
+  border-radius: 22px;
+  background: #fff4faad;
+  box-shadow: 0 10px 22px #792e8d20;
+}
+.methods strong { display: inline-flex; align-items: center; gap: 8px; color: #61206e; }
+.methods-list {
+  display: flex;
+  justify-content: space-evenly;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 7px 20px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid #dcb0e4;
+  list-style: none;
+}
+@media (max-width: 560px) {
+  .skills-heading { grid-template-columns: minmax(0, 1fr); }
+  .skills-art { width: min(100%, 340px); justify-self: center; }
+  .methods-list { justify-content: start; flex-basis: 100%; border: 0; padding: 0; }
+}
+.navigation > a[href="#expertise"][aria-current="location"] {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: linear-gradient(#a62b90, #611466);
+  color: #fff7fc;
+  text-decoration: none;
+}
+.expertise .expertise-item:nth-child(3) .expertise-icon {
+  background: linear-gradient(#fff1fc, #edb5e5);
+  color: #84216f;
+}
