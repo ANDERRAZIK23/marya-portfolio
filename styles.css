@@ -2058,3 +2058,13 @@ body:has(.hero) {
 @media (max-width: 560px) {
   .education .certificate-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.education .credentials { grid-template-columns: minmax(0, 1fr); }
+.education .languages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.education #languages-title { margin: 0; }
+.education .languages > div { gap: 8px; margin: 0; }
