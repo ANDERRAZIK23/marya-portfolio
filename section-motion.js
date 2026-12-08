@@ -9,11 +9,11 @@
     '.education h2', '.contact h2', '.case-hero h1', '.case-page h2'
   ].join(', ');
   const cardSelector = [
-    '.preview-links a', '.project-card', '.expertise-item', '.timeline-item',
+    '.preview-links a', '.expertise-item', '.timeline-item',
     '.degree', '.certificate-card', '.languages > div', '.contact-links',
     '.case-meta > div', '.case-workflow li', '.case-details > div'
   ].join(', ');
-  const spotlightSelector = '.project-dashboard, .timeline-item, .contact-panel, .case-workflow .risk-cover';
+  const spotlightSelector = '.timeline-item, .contact-panel, .case-workflow .risk-cover';
   let highlighted = null;
   let frame = 0;
 

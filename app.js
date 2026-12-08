@@ -28,6 +28,7 @@ const projects = {
 const filters = document.querySelectorAll('[data-filter]');
 const cards = document.querySelectorAll('[data-categories]');
 const filterStatus = document.querySelector('#filter-status');
+const projectCount = document.querySelector('#project-count');
 
 filters.forEach(button => {
   button.addEventListener('click', () => {
@@ -43,6 +44,7 @@ filters.forEach(button => {
       card.hidden = !visible;
       if (visible) visibleCount += 1;
     });
+    projectCount.textContent = String(visibleCount).padStart(2, '0');
     filterStatus.textContent = `${visibleCount} projet${visibleCount > 1 ? 's' : ''} affiché${visibleCount > 1 ? 's' : ''}`;
   });
 });
@@ -103,7 +105,6 @@ document.querySelector('#year').textContent = String(new Date().getFullYear());
 // Motion is optional, and system accessibility preferences take priority.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('.motion-toggle');
-const resetPointerEffects = new Set();
 let animationsPaused = false;
 
 function motionIsReduced() {
@@ -112,9 +113,6 @@ function motionIsReduced() {
 
 function updateMotion() {
   const reduced = motionIsReduced();
-  if (reduced) {
-    resetPointerEffects.forEach(reset => reset());
-  }
   document.body.dataset.motion = reduced ? 'reduced' : 'full';
   document.documentElement.dataset.motion = document.body.dataset.motion;
   motionToggle.setAttribute('aria-pressed', String(reduced));
@@ -131,49 +129,6 @@ motionToggle.addEventListener('click', () => {
 });
 motionPreference.addEventListener('change', updateMotion);
 updateMotion();
-
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-document.querySelectorAll('.project-card').forEach(element => {
-  let pointerFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
-  const tiltRange = 5;
-
-  function resetPointer() {
-    cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    ['--tilt-x', '--tilt-y', '--pointer-x', '--pointer-y'].forEach(property => {
-      element.style.removeProperty(property);
-    });
-  }
-
-  resetPointerEffects.add(resetPointer);
-  element.addEventListener('pointermove', event => {
-    if (motionIsReduced() || !finePointer.matches || event.pointerType === 'touch') return;
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    if (pointerFrame) return;
-    pointerFrame = requestAnimationFrame(() => {
-      pointerFrame = 0;
-      if (motionIsReduced() || !finePointer.matches) return;
-      const bounds = element.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return;
-      const x = Math.max(0, Math.min(1, (pointerX - bounds.left) / bounds.width));
-      const y = Math.max(0, Math.min(1, (pointerY - bounds.top) / bounds.height));
-      element.style.setProperty('--tilt-x', `${(0.5 - y) * tiltRange}deg`);
-      element.style.setProperty('--tilt-y', `${(x - 0.5) * tiltRange}deg`);
-      element.style.setProperty('--pointer-x', `${x * 100}%`);
-      element.style.setProperty('--pointer-y', `${y * 100}%`);
-    });
-  });
-  element.addEventListener('pointerleave', resetPointer);
-  element.addEventListener('pointercancel', resetPointer);
-});
-
-finePointer.addEventListener('change', () => resetPointerEffects.forEach(reset => reset()));
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) resetPointerEffects.forEach(reset => reset());
-});
 
 let scrollFrame = 0;
 
