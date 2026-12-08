@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fbf6f1">
+    <meta name="theme-color" content="#fff7fa">
     <meta name="description" content="Portfolio de Marya Esseqally, ingénieure en informatique spécialisée en Data Analytics et Business Intelligence à Casablanca.">
     <meta property="og:title" content="Marya Esseqally — Data Analytics &amp; Business Intelligence">
     <meta property="og:description" content="Découvrez ses projets, son parcours et ses compétences en analyse de données, ETL et reporting décisionnel.">
@@ -13,8 +13,8 @@
     <link rel="preload" href="./assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./styles.css?v=contact-violet">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=rose-editorial">
+    <script src="./app.js?v=rose-editorial" defer></script>
     <title>Marya Esseqally — Data Analytics &amp; Business Intelligence</title>
   </head>
   <body>
@@ -48,16 +48,15 @@
     <main id="contenu">
       <section class="hero" id="accueil" aria-labelledby="hero-title">
         <div class="container">
-          <div class="hero-main">
+          <div class="hero-main editorial-hero">
+            <h1 id="hero-title" class="editorial-name"><span>Marya</span> <span>Esseqally</span></h1>
             <div class="hero-copy">
               <p class="eyebrow light"><span class="status-dot"></span> DATA ANALYTICS &amp; BUSINESS INTELLIGENCE</p>
-
-              <h1 id="hero-title">Marya<br><span class="hero-surname">Esseqally</span><span class="hero-period">.</span></h1>
               <p class="hero-tagline">Des données au <span>tableau de bord.</span></p>
               <p class="hero-description">Ingénieure en informatique, option MIAGE, je prépare les données et conçois des tableaux de bord pour suivre les indicateurs métier.</p>
               <div class="hero-actions">
-                <a class="button button-mint" href="#projets">Explorer mes projets <svg class="icon"><use href="#arrow"/></svg></a>
-                <a class="download-link" href="./assets/CV-Marya-Esseqally.pdf" download>Télécharger mon CV <svg class="icon"><use href="#download"/></svg></a>
+                <a class="button button-mint" href="#projets">Explorer mes projets <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+                <a class="download-link" href="./assets/CV-Marya-Esseqally.pdf" download>Télécharger mon CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
               </div>
               <div class="hero-social" aria-label="Liens de contact">
                 <a href="https://github.com/MaryaEsseqally" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
@@ -65,15 +64,34 @@
                 <a href="mailto:maryaesseqally@gmail.com" aria-label="Envoyer un e-mail"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
               </div>
             </div>
-            <figure class="dashboard-visual">
-              <img class="dashboard-art" src="./assets/dashboard-hero.webp" alt="Illustration d’un tableau de bord de Business Intelligence sur un ordinateur portable" width="1200" height="800" fetchpriority="high">
-              <ul class="dashboard-labels" role="list">
-                <li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span><strong>Business Intelligence</strong></span></li>
-                <li><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span>Reporting<strong>SAP WebI</strong></span></li>
-                <li><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>Visualisation<strong>Power BI</strong></span></li>
-                <li><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><span>Suivi<strong>KPI</strong></span></li>
-              </ul>
+            <figure class="editorial-visual">
+              <img src="./assets/dashboard-hero.webp" alt="Illustration d’un tableau de bord décisionnel sur un ordinateur portable" width="1200" height="800" fetchpriority="high">
             </figure>
+            <section class="editorial-projects" aria-labelledby="editorial-project-title">
+              <h2 id="editorial-project-title">Projets à découvrir</h2>
+              <div class="editorial-project-list" aria-live="polite">
+                <article class="editorial-project">
+                  <p>Attijariwafa Bank · 2026</p>
+                  <h3>Suivi de l’appétence au risque</h3>
+                  <a class="text-link" href="./suivi-appetence-risque.html">Lire l’étude de cas <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+                </article>
+                <article class="editorial-project">
+                  <p>Agence Urbaine de Casablanca · 2025</p>
+                  <h3>Gestion des congés</h3>
+                  <button class="text-link" type="button" data-project="conges">Voir le projet <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+                </article>
+                <article class="editorial-project">
+                  <p>CBI · 2024</p>
+                  <h3>Application e-commerce</h3>
+                  <button class="text-link" type="button" data-project="commerce">Voir le projet <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button>
+                </article>
+              </div>
+              <div class="editorial-controls" hidden>
+                <button type="button" data-project-step="-1" aria-label="Projet précédent">←</button>
+                <span class="editorial-count" aria-hidden="true"></span>
+                <button type="button" data-project-step="1" aria-label="Projet suivant">→</button>
+              </div>
+            </section>
           </div>
           <div class="hero-motion"><button class="motion-toggle" type="button" aria-pressed="false"><span class="motion-indicator" aria-hidden="true">Ⅱ</span><span class="motion-label">Pause animations</span></button></div>
           <ul class="hero-facts" role="list">

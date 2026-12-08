@@ -2107,3 +2107,114 @@ body:has(.hero) {
   .contact-panel { padding-inline: 16px; }
   .contact-links .email-link { gap: 6px; font-size: .875rem; }
 }
+
+/* White and pink editorial homepage */
+:root {
+  --rose-deep: #881b4d;
+  --rose: #ba3271;
+}
+body:has(.hero) { background: #fff; }
+.site-header, .site-header.is-scrolled {
+  background: #fff8fbf5;
+  border-color: #f1d7e3;
+}
+.navigation a[aria-current="location"] { color: #881b4d; }
+.navigation .nav-home[aria-current="location"],
+.navigation > a:is([href="#expertise"], [href="#parcours"])[aria-current="location"] {
+  background: #881b4d;
+  color: #fff;
+}
+.hero {
+  background: radial-gradient(ellipse at 53% 61%, #f9d9e9, transparent 60%), #fff9fc;
+  color: #321321;
+}
+.editorial-hero {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.42fr) minmax(0, .73fr);
+  align-items: center;
+  column-gap: clamp(14px, 2vw, 30px);
+  row-gap: 0;
+}
+.hero .editorial-name {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .18em;
+  margin: 8px 0 0;
+  font: 900 clamp(3.8rem, 10.5vw, 10rem)/.87 var(--font);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.editorial-name span:first-child { color: #b42b69; }
+.editorial-name span:last-child {
+  color: #fff8fb;
+  -webkit-text-stroke: 1.5px #9f265d;
+  padding-right: .1em;
+}
+.editorial-hero .hero-copy, .editorial-projects { position: relative; z-index: 1; }
+.editorial-hero .hero-copy { container-type: normal; }
+.editorial-hero .hero-tagline { font-size: clamp(1.5rem, 2.2vw, 2.25rem); line-height: 1.12; }
+.hero .editorial-hero .button-mint { background: #881b4d; }
+.hero .editorial-hero .button-mint:hover { background: #641237; }
+.editorial-visual { margin: 0; min-width: 0; }
+.editorial-visual img { display: block; width: 100%; height: auto; filter: hue-rotate(25deg); }
+.editorial-projects {
+  padding: 16px;
+  border: 1px solid #edc7d8;
+  border-radius: 4px 16px 16px 4px;
+  background: #fffafe;
+  box-shadow: -5px 0 #efbfda, 0 15px 30px #8e235318;
+}
+.editorial-projects h2 { font: 650 .8rem/1.5 var(--font); color: #762047; letter-spacing: 0; }
+.editorial-project { margin-block: 12px; }
+.editorial-project p { font-size: .75rem; color: #755264; }
+.editorial-project h3 {
+  margin-block: 6px;
+  color: #3f1428;
+  font: 650 clamp(1.28rem, 1.85vw, 1.85rem)/1.1 var(--serif);
+}
+.editorial-project .text-link { margin-top: 8px; color: #881b4d; text-align: left; }
+.editorial-controls { display: flex; align-items: center; gap: 10px; }
+.editorial-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e8b5cc;
+  border-radius: 50%;
+  background: #fff2f8;
+  color: #881b4d;
+}
+.editorial-controls button:hover { background: #f7d6e7; }
+.editorial-count { font: .75rem var(--mono); color: #6c3450; }
+body[data-motion="full"] .editorial-name > span {
+  animation: editorial-enter .56s ease-out both;
+}
+body[data-motion="full"] .editorial-name > span + span { animation-delay: .08s; }
+@keyframes editorial-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.project-preview, .projects, .expertise, .education, .contact {
+  background: linear-gradient(140deg, #fff, #fff1f7);
+}
+.skills-heading h2, .education-intro h2,
+.education #certificats-title, .education #languages-title { color: #461a30; }
+.skills-heading h2::after, .education-intro h2::after { border-color: #d779a5; }
+.projects .project-heading h2 em { color: #a02660; }
+.projects .project-featured, .projects .web-card, .expertise .expertise-item, .preview-links a {
+  background: linear-gradient(145deg, #fff, #fce5f0);
+}
+.projects .filter.is-active, .projects .case-button { background: #881b4d; }
+.project-dashboard, .journey, .contact-panel {
+  background: radial-gradient(ellipse at 95% 0%, #ab4f77, transparent 70%), #6a2044;
+}
+.education-content .degree { background: linear-gradient(145deg, #a04672, #722247); }
+.project-total { background: linear-gradient(145deg, #a64d78, #702346); }
+@media (max-width: 1050px) {
+  .editorial-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 16px; }
+  .editorial-projects { grid-column: 1 / -1; }
+}
+@media (max-width: 580px) {
+  .editorial-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .editorial-name { display: grid; justify-content: start; font-size: clamp(2.8rem, 11.9vw, 4.55rem); }
+  .editorial-visual { max-width: 470px; }
+}

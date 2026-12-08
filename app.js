@@ -261,3 +261,24 @@ function scheduleScrollUpdate() {
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleScrollUpdate);
 updateScrollState();
+
+const featuredProjects = [...document.querySelectorAll('.editorial-project')];
+const featuredControls = document.querySelector('.editorial-controls');
+const featuredCount = document.querySelector('.editorial-count');
+let featuredIndex = 0;
+
+function showFeaturedProject(index) {
+  featuredIndex = (index + featuredProjects.length) % featuredProjects.length;
+  featuredProjects.forEach((project, position) => {
+    project.hidden = position !== featuredIndex;
+  });
+  featuredCount.textContent = `${featuredIndex + 1} / ${featuredProjects.length}`;
+}
+
+showFeaturedProject(0);
+featuredControls.hidden = false;
+featuredControls.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    showFeaturedProject(featuredIndex + Number(button.dataset.projectStep));
+  });
+});
