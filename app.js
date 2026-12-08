@@ -25,36 +25,6 @@ const projects = {
   }
 };
 
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#navigation');
-
-function closeMenu() {
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Ouvrir le menu');
-  navigation.classList.remove('is-open');
-}
-
-menuButton.addEventListener('click', () => {
-  const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!expanded));
-  menuButton.setAttribute('aria-label', expanded ? 'Ouvrir le menu' : 'Fermer le menu');
-  navigation.classList.toggle('is-open', !expanded);
-});
-
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menuButton.focus();
-  }
-});
-document.addEventListener('click', event => {
-  if (!event.target.closest('.header-inner')) closeMenu();
-});
-window.matchMedia('(min-width: 561px)').addEventListener('change', event => {
-  if (event.matches) closeMenu();
-});
-
 const filters = document.querySelectorAll('[data-filter]');
 const cards = document.querySelectorAll('[data-categories]');
 const filterStatus = document.querySelector('#filter-status');
@@ -232,22 +202,13 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) resetPointerEffects.forEach(reset => reset());
 });
 
-const siteHeader = document.querySelector('.site-header');
-const navSections = [...navigation.querySelectorAll('a')].map(link => ({
-  link, section: document.querySelector(link.getAttribute('href'))
-}));
 let scrollFrame = 0;
 
 function updateScrollState() {
   const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollableHeight > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollableHeight)) : 0;
   document.documentElement.style.setProperty('--reading-progress', String(progress));
-  siteHeader.classList.toggle('is-scrolled', window.scrollY > 20);
-  const active = navSections.filter(({ section }) => section.getBoundingClientRect().top <= window.innerHeight * 0.4).at(-1);
-  navSections.forEach(({ link }) => {
-    if (active?.link === link) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+
 }
 
 function scheduleScrollUpdate() {
@@ -261,24 +222,3 @@ function scheduleScrollUpdate() {
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 window.addEventListener('resize', scheduleScrollUpdate);
 updateScrollState();
-
-const featuredProjects = [...document.querySelectorAll('.editorial-project')];
-const featuredControls = document.querySelector('.editorial-controls');
-const featuredCount = document.querySelector('.editorial-count');
-let featuredIndex = 0;
-
-function showFeaturedProject(index) {
-  featuredIndex = (index + featuredProjects.length) % featuredProjects.length;
-  featuredProjects.forEach((project, position) => {
-    project.hidden = position !== featuredIndex;
-  });
-  featuredCount.textContent = `${featuredIndex + 1} / ${featuredProjects.length}`;
-}
-
-showFeaturedProject(0);
-featuredControls.hidden = false;
-featuredControls.querySelectorAll('button').forEach(button => {
-  button.addEventListener('click', () => {
-    showFeaturedProject(featuredIndex + Number(button.dataset.projectStep));
-  });
-});

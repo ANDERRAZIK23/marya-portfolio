@@ -1,0 +1,22 @@
+{
+  "name": "marya-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./components/hero.css -o ./assets/author-hero.css --minify && esbuild ./components/portfolio-hero.tsx --bundle --minify --format=iife --outfile=./assets/author-hero.js",
+    "check": "tsc --noEmit && node --check app.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "motion": "^12.23.24",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

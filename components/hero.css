@@ -1,0 +1,12 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./ui/elias-author-hero.tsx";
+
+[data-slot="elias"] :where(h1, p, figure, ul, hr) { margin: 0; }
+[data-slot="elias"] :where(ul) { padding: 0; list-style: none; }
+.ea-splash { z-index: 100; }
+.ea-nav-logo { white-space: nowrap; }
+@media (max-width: 480px) {
+  .ea-nav-logo { font-size: 1rem; }
+  .ea-socials { flex-wrap: wrap; }
+}
