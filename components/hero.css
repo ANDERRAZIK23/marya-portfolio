@@ -15,7 +15,6 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center;
-  border-radius: 44% 44% 8px 8px / 36% 36% 8px 8px;
 }
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   [data-slot="elias"] .ea-portrait {

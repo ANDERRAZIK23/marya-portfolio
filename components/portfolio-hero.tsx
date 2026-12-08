@@ -74,7 +74,7 @@ function PortfolioHero() {
         headline: ['Des données', 'au tableau de bord.'],
         description: 'Ingénieure en informatique, option MIAGE. Je prépare les données et conçois des tableaux de bord pour suivre les indicateurs métier.'
       }}
-      portrait={{ src: './assets/marya-cv-portrait.webp', width: 1000, height: 1006, alt: 'Portrait de Marya Esseqally extrait de son CV' }}
+      portrait={{ src: './assets/marya-cv-portrait-transparent.webp', width: 1000, height: 1000, alt: 'Portrait de Marya Esseqally extrait de son CV' }}
       books={projects}
       bookCard={{ href: '#projets', open: 'Ouvrir', close: 'Fermer et passer au projet suivant', folio: '1' }}
       letter={{
