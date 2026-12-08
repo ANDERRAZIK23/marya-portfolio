@@ -2141,3 +2141,98 @@ body:has(#portfolio-hero) { background: #fff; }
 .hero-resources .download-link { color: var(--rose-deep); }
 .hero-resources .hero-motion { padding: 0; }
 html:has(#portfolio-hero) { scroll-padding-top: 20px; }
+
+/* Shared editorial section styles */
+:root {
+  --editorial-ink: #381825;
+  --editorial-pink: #b62968;
+  --editorial-line: #edcfde;
+  --editorial-paper: #fff9fc;
+  --editorial-tint: #fae5f0;
+}
+.project-preview, .projects, .expertise, .education, .contact {
+  background: linear-gradient(142deg, #fff, var(--editorial-paper) 58%, #fdf0f7);
+  border-top: 1px solid var(--editorial-line);
+}
+.project-preview h2, .projects h2, .expertise h2, .journey h2,
+.education h2, .contact h2, .case-page h2 {
+  font-family: var(--font);
+  font-weight: 850;
+  letter-spacing: -.06em;
+  line-height: 1.04;
+}
+.project-preview h2, .projects h2, .expertise h2, .education h2, .case-page h2 {
+  color: var(--editorial-ink);
+}
+.projects h2, .expertise h2, .journey h2, .education-intro h2 {
+  font-size: clamp(2.55rem, 5.3vw, 5.2rem);
+}
+.project-preview h2::before, .skills-heading h2::after, .education-intro h2::after,
+.journey h2::after, .education #certificats-title::before, .education #languages-title::before {
+  border: 0;
+  height: 2px;
+  background: var(--editorial-pink);
+  border-radius: 0;
+  rotate: none;
+  box-shadow: none;
+}
+.journey h2::after { background: #f6a8d0; }
+.projects .project-card, .expertise .expertise-item, .education .certificate-card, .preview-links a {
+  border-color: var(--editorial-line);
+  border-radius: 4px 20px 20px 4px;
+  box-shadow: inset 3px 0 #efbbd4, 0 10px 25px #8e235313;
+  background: linear-gradient(130deg, #fff, var(--editorial-paper));
+}
+.projects .project-card:focus-within, .education .certificate-card:hover, .preview-links a:hover {
+  border-color: #c77a9d;
+}
+.projects .project-featured .featured-content h3 { font-weight: 600; color: var(--editorial-ink); }
+.projects .project-kicker, .skills-context { color: #812650; }
+.skills-context { border-color: var(--editorial-line); box-shadow: none; }
+.expertise .expertise-icon,
+.expertise .expertise-item:is(:nth-child(2), :nth-child(3)) .expertise-icon,
+.preview-links .icon {
+  background: var(--editorial-tint);
+  color: #921e59;
+  box-shadow: none;
+}
+.expertise .methods, .education .languages > div {
+  border-color: var(--editorial-line);
+  background: #fff9fc;
+}
+.education .certificate-card > img { background: #f7e5ee; }
+.project-dashboard, .contact-panel, .case-workflow .risk-cover {
+  background: var(--section-spot, none), linear-gradient(130deg, #713453, #44192e);
+}
+.journey { background: radial-gradient(ellipse at 12% 10%, #8e4167, transparent 65%), #4d1c36; }
+.journey .timeline-item {
+  background: var(--section-spot, none), linear-gradient(130deg, #793b5d, #5d2947);
+  border-color: #e8abc28c;
+  box-shadow: 0 10px 25px #35112745;
+}
+.journey .timeline-date { background: #672543; }
+.education-content .degree { background: linear-gradient(130deg, #864260, #5c2946); }
+.contact-panel { border-color: var(--editorial-line); }
+.site-footer { background: #3d172b; }
+.case-page { background: var(--editorial-paper); }
+.case-page .case-nav, .case-footer { background: #fff7fb; border-color: var(--editorial-line); }
+.case-hero { background: radial-gradient(ellipse at 87% 12%, #f7dbe9, transparent 62%), var(--editorial-paper); }
+.case-intro h1 {
+  color: var(--editorial-ink);
+  font-family: var(--font);
+  font-size: clamp(2.65rem, 6vw, 6rem);
+  font-weight: 850;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+.case-intro h1 em { color: #a02660; }
+.case-meta {
+  padding: 5px 18px;
+  border: 1px solid var(--editorial-line);
+  border-left: 4px solid #e9afd0;
+  border-radius: 4px 18px 18px 4px;
+  background: #fffafd;
+}
+.case-meta > div:first-child { border-top: 0; }
+.case-workflow h2 { color: #fff7fc; }
+.case-details > div { border-color: var(--editorial-line); }

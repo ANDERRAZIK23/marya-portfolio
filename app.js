@@ -41,11 +41,7 @@ filters.forEach(button => {
     cards.forEach(card => {
       const visible = filter === 'all' || card.dataset.categories.split(' ').includes(filter);
       card.hidden = !visible;
-      if (visible) {
-        visibleCount += 1;
-        card.classList.remove('reveal-pending');
-        card.classList.add('is-revealed');
-      }
+      if (visible) visibleCount += 1;
     });
     filterStatus.textContent = `${visibleCount} projet${visibleCount > 1 ? 's' : ''} affiché${visibleCount > 1 ? 's' : ''}`;
   });
@@ -135,29 +131,6 @@ motionToggle.addEventListener('click', () => {
 });
 motionPreference.addEventListener('change', updateMotion);
 updateMotion();
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.remove('reveal-pending');
-    entry.target.classList.add('is-revealed');
-    revealObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.08 });
-
-document.querySelectorAll('.section-heading, .project-card, .expertise-item, .journey-intro, .timeline-item, .education-grid, .credentials, .contact-panel').forEach(element => {
-  element.classList.add('reveal-pending');
-  revealObserver.observe(element);
-});
-
-// Keyboard navigation must never land inside an invisible reveal.
-document.addEventListener('focusin', event => {
-  const pending = event.target.closest('.reveal-pending');
-  if (!pending) return;
-  pending.classList.remove('reveal-pending');
-  pending.classList.add('is-revealed');
-  revealObserver.unobserve(pending);
-});
 
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('.project-card').forEach(element => {
