@@ -2138,7 +2138,6 @@ body:has(#portfolio-hero) { background: #fff; }
 }
 .hero-resources .hero-facts, .hero-resources .hero-bottom { grid-column: 1 / -1; width: 100%; }
 .hero-resources .hero-download { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
-.hero-resources .portrait-credit { font-size: .75rem; color: #71465d; }
 .hero-resources .download-link { color: var(--rose-deep); }
 .hero-resources .hero-motion { padding: 0; }
 html:has(#portfolio-hero) { scroll-padding-top: 20px; }
